@@ -31,7 +31,7 @@ def add_input(request):
         secret_answer = request.POST.get('secret_answer', '').strip()
         user = request.user
         Input.objects.create(owner=user, question_text=ip, secret_answer_text=secret_answer) # part of A02 flaw, remove this line with lines 45-49 to fix
-        # part of fix for A02 is the line below, activate to work and also remove line 33, also activate lines 50-55
+        # part of fix for A02 is the line below, activate to work and also remove line 33, also activate lines 50-54
         #Input.objects.create(owner=user, question_text=ip, secret_answer_text=make_password(secret_answer))
 
     return redirect("/")
@@ -42,17 +42,16 @@ def delete_input(request):
     if request.method == "POST":
         user = request.user
         secret_to_delete = request.POST.get('delete', '').strip()
-        inputs = Input.objects.filter(owner=user, secret_answer_text=secret_to_delete).order_by('-id') # part of A02 flaw are lines 45-49, remove them and activate lines 50-55 and line 35
+        inputs = Input.objects.filter(owner=user, secret_answer_text=secret_to_delete).order_by('-id') # part of A02 flaw are lines 45-49, remove them and activate lines 50-54 and line 35
         if inputs:
              for input in inputs:
                   input.delete()
                   break
-        #inputs = Input.objects.filter(owner=user, secret_answer_text=secret_to_delete).order_by('-id') # part of A02 fix, activate lines 50-55
-        #if inputs:
-            #for input in inputs:
-            #    if check_password(secret_to_delete, input.secret_answer_text):
-            #        input.delete()
-            #       break
+        #inputs = Input.objects.filter(owner=user).order_by('-id') # part of A02 fix, activate lines 50-54, remove 45-49, remove 33 and activate 35
+        #for input in inputs:
+        #    if check_password(secret_to_delete, input.secret_answer_text):
+         #       input.delete()
+          #      break
     return redirect("/")
         
 
