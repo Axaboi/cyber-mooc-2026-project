@@ -19,7 +19,7 @@
         
         <ul>
             {% for query in queries %}
-                <li>{{ query }}</li>
+                <li>{{ query.id }} {{query.question_text}}</li>
             {% endfor %}
         </ul>
 
@@ -34,16 +34,16 @@
             <label for="input">Add input question</label>
 			<input type="text" name="input"/>
             <label for="secret_answer">Add secret answer</label>
-            <input type="text", name="secret_answer">
+            <input type="password", name="secret_answer">
             <input type="submit" value="Add input"/>
         </form>
 
         
         <form action="delete/" method="POST">
             {% csrf_token %}
-
-            <input type="text" name="delete"/><br/>
-            <input type="submit" value="Delete all"/>
+            <label for="delete">Delete if you know the secret</label>
+            <input type="password" name="delete"/><br/>
+            <input type="submit" value="Delete if you know the secret"/>
 
         </form>
         
